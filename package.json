@@ -12,6 +12,7 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@orgajs/astro": "^1.4.0",
     "astro": "^7.0.3"
   }
 }

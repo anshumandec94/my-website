@@ -1,17 +1,132 @@
 ---
-
+import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<!--
+  Homepage - Editorial/Banded Layout
+
+  Structure: two full-width <section> bands.
+    - .hero-band:    --color-surface bg, large name + tagline
+    - .content-band: --color-bg, brief profile text + resume link
+
+  Each section wraps its text in .content-column to center the prose.
+  The backgrounds themselves extend edge-to-edge because <main> in
+  BaseLayout has no column wrapper - sections control their own layout.
+
+  This is the key difference from a simple centered-column page:
+  the background fills the full width; only the TEXT is constrained.
+-->
+
+<BaseLayout
+  title="Anshuman Narayan"
+  description="Data Scientist and PhD Researcher in LLM-based recommender systems."
+>
+  <section class="hero-band">
+    <div class="content-column hero-inner">
+      <p class="hero-eyebrow">Data Scientist &middot; ML Researcher</p>
+      <h1>Anshuman<br />Narayan</h1>
+      <p class="hero-desc">
+        Building forecasting systems at Paramount Streaming.
+        PhD candidate at Harrisburg University - researching how LLMs simulate
+        human behavior in recommender environments.
+      </p>
+    </div>
+  </section>
+
+  <section class="content-band">
+    <div class="content-column">
+      <div class="link-group">
+        <a href="/resume" class="primary-link">Resume &rarr;</a>
+        <a href="https://github.com/anshumandec94" class="secondary-link">GitHub</a>
+        <a href="https://linkedin.com/in/anshuman-narayan" class="secondary-link">LinkedIn</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  /* ── Hero band ────────────────────────────────────────── */
+  .hero-band {
+    background-color: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+    padding-block: var(--space-16);
+  }
+
+  .hero-inner {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .hero-eyebrow {
+    font-size: var(--text-sm);
+    font-family: var(--font-mono);
+    color: var(--color-accent);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    max-width: none;
+  }
+
+  .hero-inner h1 {
+    font-size: var(--text-display);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.0;
+    color: var(--color-text);
+    max-width: none;
+  }
+
+  .hero-desc {
+    font-size: var(--text-lg);
+    color: var(--color-text-muted);
+    max-width: 52ch;
+    line-height: var(--leading-normal);
+    margin-block-start: var(--space-2);
+  }
+
+  /* ── Content band ─────────────────────────────────────── */
+  .content-band {
+    background-color: var(--color-bg);
+    padding-block: var(--space-12);
+  }
+
+  /* ── Link group ───────────────────────────────────────── */
+  .link-group {
+    display: flex;
+    align-items: center;
+    gap: var(--space-6);
+    flex-wrap: wrap;
+  }
+
+  .primary-link {
+    display: inline-block;
+    background-color: var(--color-accent);
+    color: var(--color-bg);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: var(--text-sm);
+    padding: var(--space-3) var(--space-6);
+    border-radius: 3px;
+    letter-spacing: 0.04em;
+    transition: background-color 0.15s;
+  }
+
+  .primary-link:hover {
+    background-color: var(--color-accent-hover);
+    color: var(--color-bg);
+  }
+
+  .secondary-link {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--color-text-muted);
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    transition: color 0.15s;
+  }
+
+  .secondary-link:hover {
+    color: var(--color-accent);
+  }
+</style>

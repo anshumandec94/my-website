@@ -1,0 +1,52 @@
+#+title: Anshuman Narayan | Data Scientist
+#+description: Professional resume of Anshuman Narayan, Data Scientist specializing in Operational Decision Support.
+#+layout: ../layouts/ResumeLayout.astro
+
+* Anshuman Narayan
+Data Scientist
+
+214 Eagle Drive, Emmaus PA 18049 | 267.563.0223
+
+anshu.nryn@gmail.com | [[https://linkedin.com/anshuman-narayan][Linkedin]] | [[https://github.com/anshumandec94][GitHub]]
+
+* Experience
+
+** Paramount Streaming | Data Scientist
+/AUG 2021 - PRESENT, REMOTE/
+
+Responsible for developing, deploying, and maintaining high-impact ML models and analytical tools to forecast and track subscriber acquisition and retention for all content on the Paramount+ service. Instrumental in replacing vague manual forecasting with data-driven solutions, managing models that influence over $100M in content marketing budget, and expanding into service-level modeling and MLOps tooling.
+
+- *Content Forecasting and Reporting:* Developed, deployed, and maintained ML models for acquisition forecasting (20-35% monthly aggregate APE) for 100s of original and library titles, tracking a $100M+ content marketing budget. Managed the full deployment pipeline (Docker, Airflow/Kubernetes, BigQuery, Looker Studio) and provided ad hoc content analysis for licensing/renewal decisions. Also designed and utilized a content-based retention tracking tool for monthly marketing reporting (2021-2023).
+- Expanded scope to include service-level modeling for Paramount+ performance, forecasting new partner channels and building scenarios for new content releases.
+- Engineered a simulation framework and conducted optimization analysis for content release scheduling to balance potential cannibalization against the retentive benefit of the content catalog.
+- Served on the MLOps tooling group, contributing to the team's monorepo structure and establishing development standards and practices to facilitate easier model creation for colleagues.
+
+** Data-Core Systems Inc | Data Scientist
+/OCT 2019 - AUG 2021, BRISTOL PA/
+
+Responsible for developing and building Data-Core’s AI/ML Initiatives to introduce Healthcare RCM Products. Achievements include successfully creating two PoCs which have led to new projects for the company making an increase of 20% in revenue. Named co-inventor on multiple approved patents filed for developing said solutions.
+
+- *Denial Manager:* Developed a Deep Learning ML PoC to identify and correct denied health insurance claims, processing 100K-110K claims monthly with high accuracy/recall for top denial reason codes.
+- *EOB to 835:* Engineered an automation solution using multiple Convolutional Neural Networks (CNNs) to convert Explanation of Benefits (EOB) documents into electronic EDI-835 files, reducing required operator checks by half. The solution pre-loaded data entry fields, resulting in a fast turnaround time with an under 15% correction rate on the second pass.
+
+* Education
+
+** Harrisburg University of Science and Technology
+*** PhD in Data Science | /AUG 2024 - PRESENT/
+- Dissertation focuses on adapting LLMs to better simulate human behavior in agent-based environments of recommendation context
+*** MS in Consumer Behavior and Decision Sciences | /AUG 2022 - AUG 2024/
+- Conducted Research to Predict User Gender and Age from User Interface Interaction Data as part of Capstone Project
+- *Relevant Coursework:* Judgment and Decision Making, Advanced Behavioral Research Methods, Qualitative & Quantitative Research Methods, Sampling and Segmentation
+
+** University of Minnesota, College of Science and Engineering
+*** MS in Computer Science | /AUG 2017 - JULY 2019/
+- Conducted research on recommender systems at Grouplens Research Lab, designing and executing online and offline experiments to study the effect of item popularity and familiarity on user recommendations (Master's Thesis)
+
+** B.M.S College of Engineering, Visvesvaraya Technological University
+*** BE in Computer Science | /SEP 2013 - MAY 2017/
+
+* Skills
+
+- *Technical:* Python, SQL, R, TensorFlow, PyTorch, BigQuery, GCS, Azure ML, Azure Functions, Docker, Kubernetes/Airflow, Looker Studio, pandas
+- *Hard:* Machine Learning (Deep Learning, CNNs, LLMs), Statistical Modeling & Analysis, Forecasting, Recommender Systems, Experiment Design (A/B Testing), MLOps/Deployment, Data Visualization
+- *Soft:* Critical Thinking, Problem-Solving, Technical Communication, Interpersonal Communication, Stakeholder Management

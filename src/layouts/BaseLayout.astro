@@ -1,0 +1,159 @@
+---
+/**
+ * BaseLayout.astro - The HTML shell for every page.
+ *
+ * Architecture note: <main> has NO content-column wrapper here.
+ * Each page controls its own column/band structure.
+ * This allows the editorial homepage to use full-width section bands
+ * while the resume page can use ResumeLayout to add its own column.
+ *
+ * The .content-column utility class is defined in global.css and
+ * is available to any page or layout that needs a centered prose column.
+ */
+
+import "../styles/global.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+  frontmatter?: {
+    title?: string;
+    description?: string;
+  };
+}
+
+const { title, description, frontmatter } = Astro.props;
+
+const pageTitle       = title       ?? frontmatter?.title       ?? "Anshuman Narayan";
+const pageDescription = description ?? frontmatter?.description ?? "";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    {pageDescription && <meta name="description" content={pageDescription} />}
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+
+    <title>{pageTitle}</title>
+  </head>
+
+  <body>
+    <!--
+      HEADER
+      Uses --color-surface (lighter teal) so it reads as an elevated band
+      against the --color-bg page background.
+      position: sticky keeps it visible while scrolling.
+    -->
+    <header>
+      <div class="header-inner content-column">
+        <a href="/" class="site-identity">AN</a>
+
+        <nav aria-label="Primary navigation">
+          <ul role="list" class="nav-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/resume">Resume</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <!-- MAIN: flex: 1 absorbs remaining viewport height (sticky footer pattern) -->
+    <main>
+      <slot />
+    </main>
+
+    <footer>
+      <div class="footer-inner content-column">
+        <p class="footer-text">
+          &copy; {new Date().getFullYear()} Anshuman Narayan
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style>
+  /* ---- Header ---- */
+  header {
+    background-color: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    /* backdrop-blur adds a frosted-glass effect when content scrolls under it */
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  .header-inner {
+    /* Flexbox row: site monogram (left) + nav (right).
+       height is set explicitly so the header-inner is a
+       predictable clickable area regardless of content. */
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: var(--header-height);
+  }
+
+  .site-identity {
+    font-weight: 800;
+    font-size: var(--text-lg);
+    color: var(--color-accent);
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    font-family: var(--font-mono);
+  }
+
+  .site-identity:hover {
+    color: var(--color-accent-hover);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: var(--space-6);
+    align-items: center;
+  }
+
+  .nav-links a {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--color-text-muted);
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    transition: color 0.15s;
+  }
+
+  .nav-links a:hover {
+    color: var(--color-accent);
+  }
+
+  /* ---- Main ---- */
+  main {
+    flex: 1;   /* grows to fill space between header and footer */
+  }
+
+  /* ---- Footer ---- */
+  footer {
+    background-color: var(--color-surface);
+    border-top: 1px solid var(--color-border);
+    padding-block: var(--space-6);
+  }
+
+  .footer-inner {
+    display: flex;
+    justify-content: center;
+  }
+
+  .footer-text {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    max-width: none;
+    font-family: var(--font-mono);
+  }
+</style>

@@ -1,0 +1,177 @@
+---
+/**
+ * ResumeLayout.astro
+ *
+ * @orgajs/astro compiles org-mode sections into this structure:
+ *
+ *   <div class="resume-wrapper">
+ *     <div class="section">           <- first .section: name + contact
+ *       <h1>Anshuman Narayan</h1>
+ *       <p>Data Scientist</p>
+ *       <p>address | phone</p>
+ *       <p>email | links</p>
+ *     </div>
+ *     <div class="section">           <- subsequent .sections: Experience, etc.
+ *       <h1>Experience</h1>
+ *       <div class="section">         <- nested: each job entry
+ *         <h2>Paramount Streaming...</h2>
+ *         <p><i>DATE</i></p>          <- note: orgajs uses <i>, not <em>
+ *         <ul>...</ul>
+ *       </div>
+ *     </div>
+ *   </div>
+ *
+ * Because ALL h1s are first-children of their own .section wrappers,
+ * h1:first-child would match everything. Instead we target by .section position:
+ *   - .section:first-child > h1    = person's name
+ *   - .section:not(:first-child) > h1 = section labels (Experience, etc.)
+ */
+
+import BaseLayout from "./BaseLayout.astro";
+
+interface Props {
+  frontmatter?: {
+    title?: string;
+    description?: string;
+  };
+}
+
+const { frontmatter } = Astro.props;
+---
+
+<BaseLayout title={frontmatter?.title} description={frontmatter?.description}>
+  <div class="resume-wrapper">
+    <slot />
+  </div>
+</BaseLayout>
+
+<style>
+  .resume-wrapper {
+    width: min(var(--content-width), 100% - 2 * var(--page-padding));
+    margin-inline: auto;
+    padding-block: var(--space-12);
+  }
+
+  /* ── Name / Hero: first .section's h1 ──────────────────────────── */
+  .resume-wrapper :global(.section:first-child > h1) {
+    font-size: var(--text-display);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--color-text);
+    line-height: 1.05;
+  }
+
+  /* Role line ("Data Scientist") immediately follows the name h1 */
+  .resume-wrapper :global(.section:first-child > p:first-of-type) {
+    font-size: var(--text-lg);
+    color: var(--color-text-muted);
+    margin-block-start: var(--space-3);
+  }
+
+  /* Address and contact lines */
+  .resume-wrapper :global(.section:first-child > p:not(:first-of-type)) {
+    font-size: var(--text-sm);
+    font-family: var(--font-mono);
+    color: var(--color-text-muted);
+    margin-block-start: var(--space-2);
+  }
+
+  /* ── Section headers: Experience, Education, Skills ────────────── */
+  /* Large top margin creates the section break above the label.
+     Zero bottom margin: the label sits tight against the first entry below.
+     Spacing between label and first entry is controlled at the .section
+     wrapper level (see next two rules), not at the h2 level. */
+  .resume-wrapper :global(.section:not(:first-child) > h1) {
+    font-size: var(--text-sm);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--color-accent);
+    margin-block-start: var(--space-12);  /* 48px above: section break */
+    margin-block-end: var(--space-3);     /* 12px below: just past the border line */
+    padding-block-end: var(--space-2);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  /* First entry immediately after a section header: tiny gap from the label */
+  .resume-wrapper :global(.section:not(:first-child) > .section:first-child) {
+    margin-block-start: 0;
+  }
+
+  /* Subsequent entries within a section: separation between jobs/schools */
+  .resume-wrapper :global(.section:not(:first-child) > .section:not(:first-child)) {
+    margin-block-start: var(--space-6);  /* 24px between entries */
+  }
+
+  /* ── Job / School entries: h2 ───────────────────────────────────── */
+  /* h2 has no top margin - entry spacing is handled by the .section wrapper
+     above. Adding margin here too would double-count. */
+  .resume-wrapper :global(h2) {
+    font-size: var(--text-xl);
+    font-weight: 700;
+    color: var(--color-text);
+    margin-block-start: 0;
+  }
+
+  /* ── Degree entries: h3 ─────────────────────────────────────────── */
+  .resume-wrapper :global(h3) {
+    font-size: var(--text-base);
+    font-weight: 600;
+    color: var(--color-text);
+    margin-block-start: var(--space-1);  /* 4px - tight below school name */
+  }
+
+  /* Date inside h3: <h3>Degree Title | <i>AUG 2024 - PRESENT</i></h3> */
+  .resume-wrapper :global(h3 > i) {
+    font-style: normal;
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    font-weight: 400;
+    color: var(--color-text-muted);
+  }
+
+  /* ── Standalone date paragraphs: <p><i>DATE</i></p> ────────────── */
+  /* orgajs compiles /italic text/ to <i>, not <em> */
+  .resume-wrapper :global(p > i) {
+    font-style: normal;
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+
+  /* ── Body paragraphs ─────────────────────────────────────────────── */
+  .resume-wrapper :global(p) {
+    color: var(--color-text-muted);
+    margin-block-start: var(--space-1);  /* 4px - tight within an entry */
+    line-height: var(--leading-normal);
+  }
+
+  /* ── Bullet lists ────────────────────────────────────────────────── */
+  .resume-wrapper :global(ul) {
+    padding-left: var(--space-4);
+    margin-block-start: var(--space-2);  /* 8px - tight below the description */
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);  /* 4px between bullets - compact */
+  }
+
+  .resume-wrapper :global(li) {
+    color: var(--color-text-muted);
+    line-height: var(--leading-normal);
+  }
+
+  /* ── Bold labels ─────────────────────────────────────────────────── */
+  .resume-wrapper :global(strong) {
+    font-weight: 700;
+    color: var(--color-text);
+  }
+
+  /* ── Links ───────────────────────────────────────────────────────── */
+  .resume-wrapper :global(a) {
+    color: var(--color-accent);
+  }
+
+  .resume-wrapper :global(a:hover) {
+    color: var(--color-accent-hover);
+  }
+</style>
